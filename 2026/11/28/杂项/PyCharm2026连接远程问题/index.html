@@ -1,0 +1,739 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="一又四分之一">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="1. PyCharm连接远程conda 连接远程 conda 一直加载转圈，识别不出来，也没办法手动输入   &emsp;&emsp;网上的办法都不行，后来转战vscode了 &emsp;&emsp;神奇！电脑没关机，过了一夜又好了……… 有人给我说是服务器使用的人太多了，em...有可能  2026.12.7   痛苦又不可以使用了，又转到vscode了，上次说的那个使用人过多好像有点道理了">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PyCharm2026连接远程问题">
+<meta property="og:url" content="http://one-and-one-fourth.github.io/2026/11/28/%E6%9D%82%E9%A1%B9/PyCharm2026%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E9%97%AE%E9%A2%98/index.html">
+<meta property="og:site_name" content="一又四分之一">
+<meta property="og:description" content="1. PyCharm连接远程conda 连接远程 conda 一直加载转圈，识别不出来，也没办法手动输入   &emsp;&emsp;网上的办法都不行，后来转战vscode了 &emsp;&emsp;神奇！电脑没关机，过了一夜又好了……… 有人给我说是服务器使用的人太多了，em...有可能  2026.12.7   痛苦又不可以使用了，又转到vscode了，上次说的那个使用人过多好像有点道理了">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://one-and-one-fourth.github.io/img/%E6%9D%82%E7%94%A8/1.png">
+<meta property="og:image" content="http://one-and-one-fourth.github.io/img/%E6%9D%82%E7%94%A8/2.png">
+<meta property="article:published_time" content="2026-11-28T05:04:48.308Z">
+<meta property="article:modified_time" content="2026-12-08T09:04:45.725Z">
+<meta property="article:author" content="一又四分之一">
+<meta property="article:tag" content="PyCharm">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="http://one-and-one-fourth.github.io/img/%E6%9D%82%E7%94%A8/1.png">
+  
+  
+  
+  <title>PyCharm2026连接远程问题 - 一又四分之一</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"one-and-one-fourth.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>一又四分之一</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/" target="_self">
+                <i class="iconfont icon-link-fill"></i>
+                <span>友链</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="PyCharm2026连接远程问题"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-author" aria-hidden="true"></i>
+        一又四分之一
+      </span>
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-28 13:04" pubdate>
+          2026年11月28日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          1k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          9 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">PyCharm2026连接远程问题</h1>
+            
+              <p id="updated-time" class="note note-info" style="">
+                
+                  
+                    本文最后更新于 2026年12月8日 下午
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="1-PyCharm连接远程conda"><a href="#1-PyCharm连接远程conda" class="headerlink" title="1. PyCharm连接远程conda"></a>1. PyCharm连接远程conda</h1><ol>
+<li>连接远程 conda 一直加载转圈，识别不出来，也没办法手动输入</li>
+</ol>
+<blockquote>
+<p>&emsp;&emsp;网上的办法都不行，后来转战vscode了</p>
+<p>&emsp;&emsp;神奇！电脑没关机，过了一夜又好了………</p>
+<p><code>有人给我说是服务器使用的人太多了，em...有可能</code></p>
+<hr>
+<p>2026.12.7 </p>
+<ul>
+<li>痛苦又不可以使用了，又转到vscode了，上次说的那个使用人过多好像有点道理了</li>
+</ul>
+<p>2026.12.8</p>
+<ul>
+<li>破案了，好像就是服务使用的太多了，找个人少的时候他过一会就会自动停止转圈，可以手动输入</li>
+</ul>
+</blockquote>
+<ol start="2">
+<li><p>使用远程 conda 跑代码，一直定位到 <code>/tmp/xxx....</code></p>
+<div class="note note-primary">
+            <p>&emsp;&emsp;在运行的时候，首先要传到远程，注意传到远程的时候路径映射问题，<strong>可以看本条下面的绿色方块</strong></p>
+          </div>
+
+<blockquote>
+<p>&emsp;&emsp;运行的时候不能选择当前文件那个，要配置专属的配置</p>
+<p>&emsp;&emsp;比如：在<code>train.py</code>右键<font color="red">（第一次他可能会直接运行，给他停了就好了,或者手动添加编译配置）</font>，有个<code>运行train.py</code>，然后它会给大部分配置好，然后右上角就会有<code>train</code>的运行配置了，选择编辑他的配置做一个映射如下：</p>
+<p><font color="red">一般只用配置第8条：路径映射  <br/>如果自己手动从零添加的配置可能需要完善 1、3、5、8</font></p>
+<ol>
+<li><p>名称随便，自己看懂就行，一般为他所对应的 py 文件</p>
+</li>
+<li><p>图片中的“项目默认值”就是选择运行脚本的 Python 环境</p>
+</li>
+<li><p><strong>script</strong> 表示运行的是普通 Python 脚本，一般选择某个 py 文件右键后生成的配置会自动生成，无需改动。如果自己新建的要一步一步选择对应的 py 文件<u>（一般不用管，他会自己生成）</u></p>
+</li>
+<li><p><strong>脚本形参</strong> 命令行参数，例如 <code>--epochs 10 --batch-size 32</code>只有代码里用 <code>argparse</code> 读取参数时才填<u>（一般不用管）</u></p>
+</li>
+<li><p><strong>工作目录 (W)</strong> 进程启动时所在的目录。代码里写相对路径时，会基于这个目录查找文件。通常填项目代码所在目录；远程运行时应与路径映射对应<u>（一般不用管，他会自己生成）</u></p>
+</li>
+<li><p><strong>环境变量 (E)</strong><code>PYTHONUNBUFFERED=1</code>注入运行进程的环境变量；这个配置表示不缓冲输出，日志能实时显示。<u>（一般不用管，他会自己生成）</u></p>
+</li>
+<li><p><strong>“.env” 文件的路径 (P)</strong> 从 <code>.env</code> 文件自动加载环境变量，例如密钥、路径项目有 <code>.env</code> 文件时才填<u>（一般不用管）</u></p>
+</li>
+<li><p><strong>路径映射</strong> 本地 Windows 路径和远程 Linux 路径的对应关系；远程运行 &#x2F; 调试时，IDE 靠它把本地文件位置映射到服务器<strong>SSH 远程解释器时需要正确配置</strong>，点击后面的文件夹形状的按钮即可添加编辑。</p>
+<blockquote>
+<p><strong>我项目的根目录就叫做 my</strong> </p>
+<p>&emsp;&emsp;下图 <strong>(fig 2.)</strong> 显示的有点问题：映射就是将本地项目的根目录和远程项目所在的根目录做个映射</p>
+<p>&emsp;&emsp;例如：本地项目在<code>F:/tm/my</code>，远程在<code>/home/.../pro/my</code></p>
+<p>&emsp;&emsp;这个时候，这里映射就写<code>F:/tm/my=/home/.../pro/my</code></p>
+<p><img src="/../../img/%E6%9D%82%E7%94%A8/1.png" srcset="/img/loading.gif" lazyload alt="fig 2."></p>
+<p><strong>fig 2.</strong></p>
+<hr>
+<div class="note note-success">
+            <blockquote><blockquote><p>&emsp;&emsp;这个部署的时候，远程的文件夹名字可以不一致，自己能分清即可。（一般还是一样吧）</p><p>&emsp;&emsp;这个在<strong>部署配置里面的映射</strong>地方进行修改，注意：映射的<strong>本地路径和部署路径一定要写到项目的根目录</strong>，而不是要传到的目录，否则会将从本地项目根目录里面进行上传</p><p>例如：</p><ul><li>本地项目在<code>F:/tm/my</code>( my就是项目的根目录 )</li><li>要传到远程的<code>/home/.../pro</code>目录里面（注意，我们的意思是将整个项目从根目录上传到这里，也就是<code>my</code>文件夹传到远程的<code>/pro</code>里面）</li></ul><p>这个时候，本地部署路径写：<code>F:/tm/my</code>———–远程写：<code>/home/.../pro/my</code> </p><p><img src="/../../img/%E6%9D%82%E7%94%A8/2.png" srcset="/img/loading.gif" lazyload alt="fig 1."><br><strong>fig 1.</strong></p></blockquote></blockquote>
+          </div></blockquote>
+</li>
+</ol>
+</blockquote>
+</li>
+</ol>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%9D%82%E9%A1%B9/" class="category-chain-item">杂项</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/PyCharm/" class="print-no-link">#PyCharm</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>PyCharm2026连接远程问题</div>
+      <div>http://one-and-one-fourth.github.io/2026/11/28/杂项/PyCharm2026连接远程问题/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>一又四分之一</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月28日</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>更新于</div>
+          <div>2026年12月8日</div>
+        </div>
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/12/07/%E7%A0%94%E7%A9%B6%E7%94%9F/%E8%AF%BB%E6%96%87%E7%8C%AE%E8%AE%B0%E5%BD%957/" title="读文献8-ChangeLISA">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">读文献8-ChangeLISA</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/11/14/%E7%A0%94%E7%A9%B6%E7%94%9F/%E8%AF%BB%E6%96%87%E7%8C%AE%E8%AE%B0%E5%BD%956/" title="读文献7-RCD/OpenDPR">
+                        <span class="hidden-mobile">读文献7-RCD/OpenDPR</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a _href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a _href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
