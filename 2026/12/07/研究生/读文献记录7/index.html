@@ -19,22 +19,26 @@
   <meta name="author" content="一又四分之一">
   <meta name="keywords" content="">
   
-    <meta name="description" content="预知识1.">
+    <meta name="description" content="ChangeLISA论文名称：Change-LISA: Language-Guided Reasoning for  Remote Sensing Change Detection 所属方向：基于语言驱动的变化检测              预知识推理层级 L0–L3→ 查询分类体系 → 本文把指令按推理难度分为四级：L0 是负样本（应输出空掩膜）；L1 是语义转换（如“从植被变为混凝土”）；L2">
 <meta property="og:type" content="article">
-<meta property="og:title" content="读文献8-ChangeLISA">
+<meta property="og:title" content="读文献8-ChangeLISA &#x2F; KnowChange">
 <meta property="og:url" content="http://one-and-one-fourth.github.io/2026/12/07/%E7%A0%94%E7%A9%B6%E7%94%9F/%E8%AF%BB%E6%96%87%E7%8C%AE%E8%AE%B0%E5%BD%957/index.html">
 <meta property="og:site_name" content="一又四分之一">
-<meta property="og:description" content="预知识1.">
+<meta property="og:description" content="ChangeLISA论文名称：Change-LISA: Language-Guided Reasoning for  Remote Sensing Change Detection 所属方向：基于语言驱动的变化检测              预知识推理层级 L0–L3→ 查询分类体系 → 本文把指令按推理难度分为四级：L0 是负样本（应输出空掩膜）；L1 是语义转换（如“从植被变为混凝土”）；L2">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://one-and-one-fourth.github.io/img/%E7%A0%94%E7%A9%B6%E7%94%9F/%E8%AF%BB%E6%96%87%E7%8C%AE%E8%AE%B0%E5%BD%957/1.png">
+<meta property="og:image" content="http://one-and-one-fourth.github.io/img/%E7%A0%94%E7%A9%B6%E7%94%9F/%E8%AF%BB%E6%96%87%E7%8C%AE%E8%AE%B0%E5%BD%957/2.png">
+<meta property="og:image" content="http://one-and-one-fourth.github.io/img/%E7%A0%94%E7%A9%B6%E7%94%9F/%E8%AF%BB%E6%96%87%E7%8C%AE%E8%AE%B0%E5%BD%957/3.png">
 <meta property="article:published_time" content="2026-12-07T07:57:02.853Z">
-<meta property="article:modified_time" content="2026-12-07T13:21:10.437Z">
+<meta property="article:modified_time" content="2026-12-14T10:41:36.816Z">
 <meta property="article:author" content="一又四分之一">
 <meta property="article:tag" content="语言驱动的变化检测">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="http://one-and-one-fourth.github.io/img/%E7%A0%94%E7%A9%B6%E7%94%9F/%E8%AF%BB%E6%96%87%E7%8C%AE%E8%AE%B0%E5%BD%957/1.png">
   
   
   
-  <title>读文献8-ChangeLISA - 一又四分之一</title>
+  <title>读文献8-ChangeLISA / KnowChange - 一又四分之一</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -212,7 +216,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="读文献8-ChangeLISA"></span>
+            <span id="subtitle" data-typed-text="读文献8-ChangeLISA / KnowChange"></span>
           
         </div>
 
@@ -240,7 +244,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          4 字
+          6.6k 字
         
       </span>
     
@@ -251,7 +255,7 @@
         
         
         
-          1 分钟
+          55 分钟
         
       </span>
     
@@ -288,12 +292,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">读文献8-ChangeLISA</h1>
+            <h1 id="seo-header">读文献8-ChangeLISA / KnowChange</h1>
             
               <p id="updated-time" class="note note-info" style="">
                 
                   
-                    本文最后更新于 2026年12月7日 晚上
+                    本文最后更新于 2026年12月14日 晚上
                   
                 
               </p>
@@ -301,9 +305,322 @@
             
               <div class="markdown-body">
                 
-                <div class="note note-success">
-            <p><strong>预知识</strong></p><hr><p>1. </p>
+                <h1 id="ChangeLISA"><a href="#ChangeLISA" class="headerlink" title="ChangeLISA"></a>ChangeLISA</h1><p>论文名称：Change-LISA: Language-Guided Reasoning for  Remote Sensing Change Detection</p>
+<p>所属方向：基于语言驱动的变化检测</p>
+<div class="note note-success">
+            <p><strong>预知识</strong></p><blockquote><ul><li><strong>推理层级 L0–L3→ 查询分类体系 → 本文把指令按推理难度分为四级：L0 是负样本（应输出空掩膜）；L1 是语义转换（如“从植被变为混凝土”）；L2 是属性上下文理解（如“扩展的工业区周边道路”，占比最大，51982 条）；L3 是因果功能推理（如“因洪水损毁的桥梁”，最难，12323 条）。</strong></li></ul></blockquote><hr><ol><li><p><strong>GSD（Ground Sample Distance，地面采样距离）</strong>→ 影像参数 → 影像中一个像素对应地面上多大范围。例如 SYSU-CD 的 GSD 为 0.5 m，即一个像素代表地面 0.5 米×0.5 米的区域。数值越小，影像越精细</p></li><li><p><strong>伪变化</strong>→ 干扰因素 → 影像上看起来“变了”、实际上地表没有真正变化的现象。例如同一片森林在夏天和冬天颜色不同、同一栋楼在不同光照下亮度不同，这些是季节、光照、传感器差异造成的“假变化”，是变化检测的主要干扰源。</p><blockquote><p>本文的差分模块专门设计了门控机制来过滤这些伪变化</p></blockquote></li><li><p><strong>配准误差</strong>→ 干扰因素 → 两张影像由于拍摄角度、位置偏差，同一地物在两张图上没有严格对齐（可能错开几个像素）。这会让模型误以为边缘处“发生了变化”</p><blockquote><p>本文用跨时相交叉注意力来缓解这个问题</p></blockquote></li><li><p><strong>同物异谱 &#x2F; 异物同谱</strong>→ 遥感专业现象 → 前者指同一种地物在不同条件下呈现不同的颜色（如同一植被季节不同颜色不同）；后者指不同的地物颜色却很相似。这两种现象都会干扰基于外观的变化判断</p></li></ol><hr><ol start="5"><li><p><strong>指令条件化变化分割</strong>→ 任务设定（本文核心） → 输入为“双时相影像 + 一句自然语言指令”，输出只包含符合该指令的变化区域的掩膜。</p><blockquote><p> 例如输入指令“新建的建筑”，模型只标出新建建筑，忽略其他变化。这是本文区别于传统变化检测的关键设定</p></blockquote></li><li><p><strong>反事实查询 &#x2F; 负样本查询</strong>→ 查询类型 → 指令描述的变化在影像中根本不存在的查询。</p><blockquote><p>例如影像里只有植被变化，用户却问“被烧毁的建筑”。此时正确答案是一张全零的空掩膜（即“什么都不输出”）。<strong>本文将其记作 L0 层级</strong></p></blockquote></li><li><p><strong>NCA（Negative-sample Compliance Accuracy，负样本合规准确率）</strong> $\rightarrow$ 评价指标（本文提出） $\rightarrow$ 在所有 L0 负样本上，模型正确输出”空掩膜”的比例。判定标准：预测前景面积占图像低于 0.1%（$\tau &#x3D; 0.001$）即算空掩膜。越高越好，本文为 95.4。</p></li><li><p><strong>FPA（False Positive Area，误报面积）</strong> $\rightarrow$ 评价指标（本文提出） $\rightarrow$ 在 L0 负样本上，模型平均”编造”出多少面积的变化。越低越好，本文为 0.12</p></li><li><p><strong>余弦退火</strong>→ 学习率调度策略 → 让学习率按照余弦曲线从大到小平滑下降的策略，前期大步快速学习，后期小步精细调整</p></li><li><p><strong>梯度累积</strong>→ 训练技巧 → 显存不够时，分几小批计算梯度并累加，攒够后再统一更新一次参数。本文“batch size 2、累积 4 步”就等效于批量大小 8</p></li></ol>
           </div>
+
+<h2 id="1-这篇论文要解决什么问题？"><a href="#1-这篇论文要解决什么问题？" class="headerlink" title="1. 这篇论文要解决什么问题？"></a>1. 这篇论文要解决什么问题？</h2><blockquote>
+<p>&emsp;&emsp;传统遥感变化检测只回答“哪里变了”，把双时相影像中所有变化一股脑标出，用户无法指定只关注某一类变化；而指代分割方法虽能“按语言选物体”，却只面向单张图像，不具备比较两个时间点的能力。若把这类方法直接改造用于双时相场景（如将两时相沿通道拼接后输入 LISA 等模型），会暴露两个结构性缺陷：一是缺乏显式的时序差异建模，容易把“视觉上显著但未变化”的物体误判为变化；二是无法区分变化的方向（“新建”与“拆除”），且面对与影像不符的指令时会编造出虚假的非空掩膜。</p>
+</blockquote>
+<p>&emsp;&emsp;本文提出“指令条件化变化分割”这一新任务——输入双时相影像与一句自然语言指令，只分割出符合指令的变化区域，若指令与影像不符则输出空掩膜。为解决该任务，论文一方面构建了含 11 万余条样本、按推理难度分为 L0–L3 四级的基准数据集 ReasonRS-110K（首次纳入反事实查询），并提出 NCA、FPA 两项合规性评价指标；另一方面提出 Change-LISA 模型，通过孪生编码、显式差分&#x2F;融合模块与负样本监督，将 LISA 的语言引导分割范式扩展至变化检测，同时保证语义选择的准确性与像素级的定位精度。</p>
+<h2 id="2-输入和输出分别是什么？"><a href="#2-输入和输出分别是什么？" class="headerlink" title="2. 输入和输出分别是什么？"></a>2. 输入和输出分别是什么？</h2><p><img src="/../../img/%E7%A0%94%E7%A9%B6%E7%94%9F/%E8%AF%BB%E6%96%87%E7%8C%AE%E8%AE%B0%E5%BD%957/1.png" srcset="/img/loading.gif" lazyload alt="Fig 2. 整体架构图"></p>
+<p><img src="/../../img/%E7%A0%94%E7%A9%B6%E7%94%9F/%E8%AF%BB%E6%96%87%E7%8C%AE%E8%AE%B0%E5%BD%957/2.png" srcset="/img/loading.gif" lazyload alt="Fig 3. F_diff 的内部细节 "></p>
+<p><strong>整体</strong> </p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>输入</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>训练</td>
+<td>四元组 $⟨x_{T1}, x_{T2}, x_{txt}, M⟩$，即“前时相影像 + 后时相影像 + 自然语言指令 + 真值掩膜”</td>
+<td>模型参数更新（仅 LoRA、Fdiff<em>F</em>diff、Fdec<em>F</em>dec）</td>
+</tr>
+<tr>
+<td>推理</td>
+<td>三元组 $⟨x_{T1}, x_{T2}, x_{txt}⟩$，<strong>不含</strong>真值掩膜</td>
+<td>二值变化掩膜 $\hat{M} \in \{0,1\}^{H \times W}$；若为反事实查询，正确输出是空掩膜</td>
+</tr>
+</tbody></table>
+<h3 id="2-1-训练"><a href="#2-1-训练" class="headerlink" title="2.1 训练"></a>2.1 训练</h3><p><strong>Step 1</strong>：准备训练样本</p>
+<p>每个训练样本组织为四元组：</p>
+<p>$$<br>\langle x_{T_1},, x_{T_2},, x_{\mathrm{txt}},, M \rangle<br>$$</p>
+<p>&emsp;&emsp;其中 $M \in \{0,1\}^{H \times W}$ 是真值二值变化掩膜。关键设计是：<strong>训练集同时包含正样本与负样本</strong></p>
+<ul>
+<li>正样本查询：$M \neq \varnothing$，即影像中确实存在符合指令的变化；</li>
+<li>负样本（反事实）查询：$M &#x3D; \varnothing$，真值是<strong>全零掩膜</strong>，用于教会模型”指令与影像不匹配时什么都不输出”。</li>
+</ul>
+<blockquote>
+<p>&emsp;&emsp;此外，监督格式通过<strong>对话模板</strong>统一，要求助手的回复中必须包含特殊词元 <code>&lt;SEG&gt;</code> 以触发分割。</p>
+</blockquote>
+<p><strong>Step 2</strong>：图像预处理</p>
+<p>输入影像被缩放到 $1024 \times 1024$，并采用随机翻转、随机裁剪等标准数据增强。</p>
+<p><strong>Step 3</strong>：孪生编码器提取双时相特征</p>
+<p>冻结的 SAM ViT-H 编码器以<strong>共享权重</strong>分别处理两个时相：</p>
+<p>$$ f_{T_1} &#x3D; F_{\mathrm{enc}}(x_{T_1}), \qquad f_{T_2} &#x3D; F_{\mathrm{enc}}(x_{T_2}) \tag{2}$$</p>
+<p>输出为两幅稠密特征图 $f_{T_1}, f_{T_2} \in \mathbb{R}^{H \times W \times C}$。编码器全程冻结，不参与梯度更新。</p>
+<p><strong>Step 4</strong>：特征分两路</p>
+<p>稠密特征被分成两条路径（这是本文架构的核心设计）：</p>
+<ul>
+<li><strong>路径 A（变化建模路径）</strong>：$(f_{T_1}, f_{T_2})$ 送入差分&#x2F;融合模块 $F_{\mathrm{diff}}$（Step 5）</li>
+<li><strong>路径 B（语言对齐路径）</strong>：$(f_{T_1}, f_{T_2})$ 经线性投影后送入多模态 LLM（Step 6）</li>
+</ul>
+<hr>
+<p><strong>Step 5（路径 A）</strong>：差分&#x2F;融合模块计算变化感知表示</p>
+<p><strong>5.1 展平为 token</strong>：</p>
+<p>$$ F_{T_1} &#x3D; \mathrm{reshape}(f_{T_1}) \in \mathbb{R}^{N \times C}, \qquad F_{T_2} &#x3D; \mathrm{reshape}(f_{T_2}) \in \mathbb{R}^{N \times C}, \quad N &#x3D; H \times W \tag{3}$$</p>
+<p><strong>5.2 跨时相交叉注意力对齐</strong>（以 $T_1 \leftarrow T_2$ 为例）：</p>
+<p>$$ Q_1 &#x3D; F_{T_1} W^Q, \quad K_2 &#x3D; F_{T_2} W^K, \quad V_2 &#x3D; F_{T_2} W^V \tag{4}$$</p>
+<p>$$ A_{1 \leftarrow 2} &#x3D; \mathrm{softmax}\left(\frac{Q_1 K_2^{\top}}{\sqrt{D}}\right), \qquad Z_{T_1} &#x3D; A_{1 \leftarrow 2} V_2 $$</p>
+<p>&emsp;&emsp;对称地计算 $Z_{T_2}$（即 $T_2 \leftarrow T_1$）。作用是检索时序上对应的特征，缓解轻微错位造成的伪差异</p>
+<p><strong>5.3 Sigmoid 门控融合</strong>：<br>$$<br>G_{T_1} &#x3D; \sigma \left(\mathrm{MLP} \left([F_{T_1},, Z_{T_1},, F_{T_1} - Z_{T_1}]\right)\right)\tag{5}<br>$$</p>
+<p>$$<br>\tilde{F}_{T_1} &#x3D; G_{T_1} \odot F_{T_1} + (1 - G_{T_1}) \odot Z_{T_1}\tag{5}<br>$$</p>
+<p>&emsp;&emsp;对称得到 $\tilde{F}_{T_2}$，再 reshape 回 $\tilde{f}_{T_1}, \tilde{f}_{T_2} \in \mathbb{R}^{H \times W \times C}$。门控用于自适应过滤光照、季节、传感器等全局外观变化成分。</p>
+<p><strong>5.4 显式绝对差</strong>：<br>$$<br>d &#x3D; \left| \tilde{f}_{T_2} - \tilde{f}_{T_1} \right|\tag{6}<br>$$</p>
+<p><strong>5.5 拼接融合</strong>：<br>$$<br>F_{\mathrm{diff}} &#x3D; \varphi \left([\tilde{f}_{T_1},, \tilde{f}_{T_2},, d]\right)\tag{7}<br>$$</p>
+<p>&emsp;&emsp;其中 $[\cdot]$ 是通道拼接，$\varphi$ 是 1×1 卷积 + ReLU。</p>
+<p>&emsp;&emsp;<strong>本步输出</strong>：变化感知表示 $F_{\mathrm{diff}}$，既保留前后外观上下文，又显式突出时序差异区域。</p>
+<hr>
+<p><strong>Step 6（路径 B）：视觉特征投影进 LLM 词嵌入空间</strong></p>
+<p>&emsp;&emsp;通过可学习线性投影 $\gamma(\cdot)$：</p>
+<p>$$<br>v_{T_1} &#x3D; \gamma(f_{T_1}), \qquad v_{T_2} &#x3D; \gamma(f_{T_2})\tag{8}<br>$$</p>
+<p>&emsp;&emsp;再把 $v_{T_1}$、$v_{T_2}$ 与指令的文本嵌入 $x_{\mathrm{txt}}$ <strong>拼接成一条输入序列</strong>送入 LLaVA。LLM 通过自注意力在指令引导下做隐式的跨时相语义比较。</p>
+<hr>
+<p><strong>Step 7</strong>：LLM 自回归生成，产生 <code>&lt;SEG&gt;</code> 词元</p>
+<p>&emsp;&emsp;LLaVA-v1.5-7B 主体冻结，仅注入 LoRA 模块（q_proj、v_proj，$r &#x3D; 8$、$\alpha &#x3D; 16$、dropout 0.05）。模型生成回复，其中包含 <code>&lt;SEG&gt;</code> 词元；取该词元<strong>最后一层隐嵌入</strong>作为语义提示（原文式 9）：</p>
+<p>$$<br>h_{\mathrm{seg}} &#x3D; F(x_{\mathrm{txt}}, v_{T_1}, v_{T_2})\big|_{\langle \mathrm{SEG} \rangle}<br>$$</p>
+<p><strong>Step 8</strong>：提示式掩膜解码</p>
+<p>&emsp;&emsp;解码器 $F_{\mathrm{dec}}$ 以 $h_{\mathrm{seg}}$ 为语义条件、以 $F_{\mathrm{diff}}$ 为空间特征，输出预测掩膜（原文式 10）：</p>
+<p>$$<br>\hat{M} &#x3D; F_{\mathrm{dec}} \left(h_{\mathrm{seg}},, F_{\mathrm{diff}}(f_{T_1}, f_{T_2})\right)<br>$$</p>
+<p>&emsp;&emsp;分工：LLM 决定”分割什么”（语义），差分模块与解码器决定”边界在哪”（空间）。</p>
+<p><strong>Step 9</strong>：计算损失并反向传播</p>
+<p>&emsp;&emsp;总损失为文本生成损失与掩膜损失的加权和：</p>
+<p>$$<br>\mathcal{L} &#x3D; \lambda_{\mathrm{txt}} \mathcal{L}_{\mathrm{txt}} + \lambda_{\mathrm{mask}} \mathcal{L}_{\mathrm{mask}}\tag{11}<br>$$</p>
+<ul>
+<li>$\mathcal{L}_{\mathrm{txt}}$：标准自回归交叉熵，监督 LLM 生成正确回复及 <code>&lt;SEG&gt;</code></li>
+<li>$\mathcal{L}_{\mathrm{mask}}$：BCE 与 Dice 的组合：</li>
+</ul>
+<p>$$<br>\mathcal{L}_{\mathrm{mask}} &#x3D; \lambda_{\mathrm{bce}} \mathrm{BCE}(\hat{M}, M) + \lambda_{\mathrm{dice}} \mathrm{Dice}(\hat{M}, M)\tag{12}<br>$$</p>
+<p>&emsp;&emsp;<strong>关键点</strong>：对负样本（$M &#x3D; \mathbf{0}$），该损失会显式惩罚一切非零预测，从而教会模型在指令不匹配时输出”空”</p>
+<p><strong>Step 10</strong>：参数更新</p>
+<p>&emsp;&emsp;反向传播只更新三部分：<strong>LoRA 适配器、差分模块 $F_{\mathrm{diff}}$、掩膜解码器 $F_{\mathrm{dec}}$</strong></p>
+<p>&emsp;&emsp;SAM ViT-H 与 LLaVA 主体保持冻结</p>
+<p>&emsp;&emsp;训练配置：AdamW（学习率 $3 \times 10^{-4}$，权重衰减 0）、余弦退火 + 3% 预热、batch size 2、梯度累积 4 步（等效 8）、共 10 个 epoch，单张 48GB RTX 4090</p>
+<hr>
+<h3 id="2-2-推理"><a href="#2-2-推理" class="headerlink" title="2.2 推理"></a>2.2 推理</h3><p>&emsp;&emsp;推理阶段的输入<strong>不含真值掩膜</strong>，只是一个三元组：</p>
+<p>$$<br>\langle x_{T_1},, x_{T_2},, x_{\mathrm{txt}} \rangle<br>$$</p>
+<p><strong>Step 1</strong>：输入影像与指令</p>
+<p>&emsp;&emsp;给定双时相影像对和一句自然语言查询（例如”新建的建筑”，或一条故意不匹配的反事实查询）。影像同样缩放到 $1024 \times 1024$，但<strong>不做</strong>随机增强</p>
+<p><strong>Step 2–7</strong>：前向传播（与训练完全相同）</p>
+<p>依次执行与训练阶段 Step 3–8 相同的流程：</p>
+<ul>
+<li>冻结 SAM 提取 $f_{T_1}, f_{T_2}$；</li>
+<li>差分&#x2F;融合模块产出 $F_{\mathrm{diff}}$；</li>
+<li>投影后与指令拼接送入 LLaVA；</li>
+<li>LLM 推理并发出 <code>&lt;SEG&gt;</code>，取隐嵌入 $h_{\mathrm{seg}}$；</li>
+<li>解码器输出概率图 $\hat{M} &#x3D; F_{\mathrm{dec}}(h_{\mathrm{seg}}, F_{\mathrm{diff}})$。</li>
+</ul>
+<p>区别仅在于：<strong>没有任何损失计算与参数更新</strong>，LLM 的生成是纯推理行为</p>
+<p><strong>Step 8</strong>：二值化得到最终输出</p>
+<p>预测概率图以 0.5 为阈值二值化：</p>
+<p>$$<br>\hat{M}_b &#x3D; \mathbf{1} \left[\hat{M} &gt; 0.5\right]<br>$$</p>
+<p><strong>最终输出</strong>就是这张二值变化掩膜 $\hat{M}_b \in {0,1}^{H \times W}$，且其语义由输入指令决定：</p>
+<ul>
+<li><strong>正样本查询（L1–L3）</strong>：输出一张非空的、仅覆盖”符合指令的变化区域”的掩膜。同一对影像配不同指令，会得到不同的选择性掩膜（如”新建建筑”与”变为水体”得到不同结果）；</li>
+<li><strong>反事实&#x2F;负样本查询（L0）</strong>：若指令描述的变化在影像中不存在，模型应输出<strong>空掩膜</strong>（全零图）。</li>
+</ul>
+<p><strong>Step 9（评测专用）</strong>：L0 合规性判定</p>
+<p>在负样本合规评测中，计算归一化前景面积：</p>
+<p>$$<br>\mathrm{Area}(\hat{M}_b) &#x3D; \frac{1}{HW} \sum_{u,v} \hat{M}_b(u,v)<br>$$</p>
+<p>&emsp;&emsp;若 $\mathrm{Area}(\hat{M}_b) &lt; \tau$（$\tau &#x3D; 0.001$，即图像面积的 0.1%），判定该预测为”空掩膜”，计为一次合规的弃权。所有 L0 样本上判空的比例即 NCA（本文为 95.4），平均虚假面积即 FPA（本文为 0.12）。</p>
+<hr>
+<h2 id="3-碎碎念"><a href="#3-碎碎念" class="headerlink" title="3. 碎碎念"></a>3. 碎碎念</h2><p><strong>问题一：LISA 不是做分割的吗？本文为什么能用它做变化检测？</strong></p>
+<p>&emsp;&emsp;本文并非直接把 LISA 当作变化检测模型，而是继承其架构范式并加以改造。</p>
+<p>&emsp;&emsp;继承的部分：LISA 的核心管线——“LLM 进行语义推理 → 生成 <SEG> 词元 → 取其隐向量作为语义提示 → 轻量解码器输出掩膜”。本文任务中“按指令选区域”这一半与 LISA 的“按文本选物体”机制同构，可完整沿用。</p>
+<p>&emsp;&emsp;改造的部分：LISA 缺乏“显式建模时序差异”的能力，直接使用会把“显著但未变化”的物体误判为变化，也分不清“出现”与“消失”。为此本文做了三项改造：</p>
+<ol>
+<li>用共享权重的孪生 SAM 编码器分别编码两个时相；</li>
+<li>新增差分&#x2F;融合模块 $F_{\mathrm{diff}}$，显式提取变化证据；</li>
+<li>引入真值为全零掩膜的负样本，教会模型在指令不匹配时输出空掩膜。</li>
+</ol>
+<p>&emsp;&emsp;本文的任务是“双重条件筛选”——既要“发生了变化”，又要“符合指令”。前者由差分模块实现，后者由 LISA 式的语言推理实现，二者在同一个端到端框架中汇合。</p>
+<hr>
+<p><strong>问题二：什么是密集特征图？</strong></p>
+<p>&emsp;&emsp;密集特征图是对图像中每个空间位置都给出一个描述向量的特征表示，形状为 $H\times W\times C$</p>
+<p>&emsp;&emsp;$H\times W$：空间网格，每个格子对应原图的一块具体位置，空间结构被完整保留</p>
+<p>&emsp;&emsp;$C$：每个位置上的描述向量长度，记录该处及其周边的视觉属性（边缘、纹理、结构等）</p>
+<p>&emsp;&emsp;与之相对的是“全局特征”——整张图只输出一个向量，知道图里有什么，但不知道在哪里</p>
+<p>&emsp;&emsp;在本文中的作用：它是整条流水线的基础。</p>
+<p>&emsp;&emsp;① 差分模块的逐元素相减 $d&#x3D;|\tilde{f}{T_2}-\tilde{f}{T_1}|$ 之所以成立，是因为两张特征图空间对齐、同一位置描述同一块地面</p>
+<p>&emsp;&emsp;② 解码器需要逐位置判断“此处是否符合指令”，必须有逐位置的特征可供打分</p>
+<p>&emsp;&emsp;③ 跨时相注意力中位置与位置的检索关系也建立在密集表示之上。</p>
+<hr>
+<p><strong>问题三：ViT 不是用来分类的吗？它编码出来的东西是什么？</strong></p>
+<p>&emsp;&emsp;分类只是 ViT 的最后一步（一个很小的分类头），而本文恰恰丢弃了分类头，只使用编码部分的产物。</p>
+<p>ViT 的完整流程分两个阶段：</p>
+<blockquote>
+<p>&emsp;&emsp;编码阶段（本文使用的部分）：把图像切成小块，每块变成一个向量，经多层 Transformer 处理后，输出每个位置一个向量的密集特征图。每个向量融合了上下文信息，记录的是“此处长什么样”的通用视觉描述，而非“猫&#x2F;狗”这类最终结论；</p>
+</blockquote>
+<blockquote>
+<p>&emsp;&emsp;分类阶段（本文弃用的部分）：把所有向量汇总，接线性分类头输出类别。</p>
+</blockquote>
+<p>&emsp;&emsp;此外需注意：本文使用的 SAM ViT-H，其预训练目标是可提示分割而非分类，因此其密集特征天然包含丰富的边界与结构信息，比分类预训练的 ViT 更适合像素级任务。</p>
+<hr>
+<p><strong>问题四：“sigmoid 门控自适应融合原始 token 和注意力 token”是什么意思？门控是什么？</strong></p>
+<p>两个待融合的对象（以 $T_1$ 时相为例）：</p>
+<p>&emsp;&emsp;原始 token $F_{T_1}$：$T_1$ 自身的特征，信息完整但可能与 $T_2$ 存在错位；</p>
+<p>&emsp;&emsp;注意力 token $Z_{T_1}$：通过交叉注意力从 $T_2$ 对应位置取回的特征，对齐良好但可能丢失自身细节。</p>
+<p>&emsp;&emsp;门控是什么：一组由网络学习得到的、取值在 0~1 之间的逐位置、逐通道权重 $G$。它像调节混音比例的推子，决定两种信息各保留多少：</p>
+<p>$$\tilde{F}_{T_1}&#x3D;G_{T_1}\odot F_{T_1}+(1-G_{T_1})\odot Z_{T_1}$$</p>
+<p>$G\approx1$ 时保留原始特征，$G\approx0$ 时采纳对齐特征，中间值表示折中。</p>
+<p>&emsp;&emsp;“自适应”的含义：$G$ 不是人工设定，而是 MLP 根据每个位置的三路证据（原始特征、对齐特征、两者差值）自动计算，从数据中学出判断规则。</p>
+<p>&emsp;&emsp;作用：对季节、光照等造成的伪变化区域，门控使融合结果向对齐特征靠拢，后续绝对差变小，伪变化被压低；对真实变化区域，门控倾向保留原始特征，差值依然显著，变化被保留。整体上是在“缓解错位”与“保留细节”之间做逐位置的最优权衡。</p>
+<hr>
+<p><strong>问题五：MLP 具体是怎么做的？</strong></p>
+<p>&emsp;&emsp;论文只公开了 MLP 的输入输出设计（式 5），内部层数、隐藏维度等超参数未在正文给出。可确定的部分如下：</p>
+<p>&emsp;&emsp;输入：同一位置上三样东西的通道拼接——原始 token、注意力 token、两者差值，维度为 $3C$。差值项是判断“该信谁”的最直接线索；</p>
+<p>&emsp;&emsp;内部结构：按标准做法为“线性层 → 非线性激活 → 线性层”，本质是两次矩阵乘法，中间加激活函数以获得非线性表达能力；</p>
+<p>&emsp;&emsp;输出：经 sigmoid 压缩为 $C$ 维、取值 0~1 的门控向量，形状与特征一致，便于逐元素相乘；</p>
+<p>&emsp;&emsp;计算方式：逐位置独立计算，所有位置共享同一套权重。位置之间的交互由交叉注意力负责，MLP 只负责“每个位置自己做取舍判断”，职责互不越界。</p>
+<p>全部权重均通过训练自动学习，无人为设定的规则。</p>
+<p><strong>问题六：1×1 卷积有什么用？</strong></p>
+<p>&emsp;&emsp;1×1 卷积不覆盖任何邻域，只对每个位置上的通道做线性组合，本质是逐位置共享的矩阵乘法。三大通用用途：</p>
+<ul>
+<li><p>通道融合：把多个通道的属性按学习到的权重混合，重组出新的综合特征；</p>
+</li>
+<li><p>改变通道数：升维或降维，控制计算量；</p>
+</li>
+<li><p>配合激活函数引入非线性：接 ReLU&#x2F;GELU 后成为廉价的非线性变换。</p>
+</li>
+</ul>
+<p>在本文中的具体作用（式 7）：<br>$$<br>F_{\mathrm{diff}}&#x3D;\varphi\big([\tilde{f}{T_1},,\tilde{f}{T_2},,d]\big),\qquad \varphi&#x3D;\text{1×1 卷积 + ReLU}<br>$$</p>
+<p>&emsp;&emsp;焊接三路特征：拼接后的“变化前外观、变化后外观、差异图”在通道上仍彼此隔离，1×1 卷积让每个新通道同时综合三路信息；</p>
+<p>&emsp;&emsp;刻意不做空间平滑：空间层面的处理（对齐、作差）已在此前完成，此处若用 3×3 卷积会把锐利的变化边界抹糊，因此选择只融合通道、不动空间的 1×1 卷积；</p>
+<p>&emsp;&emsp;压缩通道与开销：把拼接后约 $3C$ 的通道数压回紧凑维度，计算成本极低。</p>
+<hr>
+<h1 id="KnowChange"><a href="#KnowChange" class="headerlink" title="KnowChange"></a>KnowChange</h1><p>论文名称：Real-World Knowledge-Guided Change Data Synthesis  for Remote Sensing</p>
+<div class="note note-success">
+            <p><strong>预知识</strong></p><hr>
+          </div>
+
+<h2 id="1-这篇论文要解决什么问题？-1"><a href="#1-这篇论文要解决什么问题？-1" class="headerlink" title="1. 这篇论文要解决什么问题？"></a>1. 这篇论文要解决什么问题？</h2><ol>
+<li><strong>转移覆盖有限</strong>——真实世界的变化（如森林变为建筑）远比预定义规则丰富，导致合成数据多样性不足，限制了下游模型的性能上限</li>
+<li><strong>灵活性差</strong>——每换一个应用场景（如从建筑物监测换成道路监测），就必须重新设计转移规则并重新适配生成模型，成本高昂且难以扩展。</li>
+</ol>
+<p>&emsp;&emsp;用预训练视觉语言模型（VLM）作为“世界知识源”，根据场景上下文和用户指定的变化类型，自动推理出合理的变化位置和类别转移，从而<strong>在统一框架下实现多样化、可定制的变化数据合成，无需反复人工设计规则</strong>。</p>
+<blockquote>
+<p>&emsp;&emsp;遥感变化检测模型的训练高度依赖像素级标注的双时相影像数据，而人工标注成本极其高昂，因此学界提出“变化数据合成”——从一张带语义标注的单时相影像出发，程序化模拟出未来场景，自动生成带精确标签的变化数据对。然而，现有方法（如 Changen2、FSC-180k、WHU-GCD 等）都依赖<strong>人工设计的转移规则</strong>来决定“哪里变、变成什么”，例如规定只有裸地、牧场等少数类别可以变成建筑物。</p>
+</blockquote>
+<h2 id="2-总体框架，输入和输出分别是什么"><a href="#2-总体框架，输入和输出分别是什么" class="headerlink" title="2. 总体框架，输入和输出分别是什么"></a>2. 总体框架，输入和输出分别是什么</h2><ul>
+<li><strong>给定</strong>：前时相场景信息 <code>(I_pre, S_pre)</code>，以及一组<strong>用户指定的变化类型</strong> <code>𝒞 = &#123;c_i&#125;</code>；</li>
+<li><strong>目标</strong>：合成对应的后时相影像 <code>I_post</code> 和语义掩码 <code>S_post</code>，二者与 <code>I_pre</code> 语义一致、空间对齐；</li>
+<li><strong>附带产出</strong>：变化掩码 <code>M = S_post − S_pre</code>。</li>
+</ul>
+<p>整条流水线分三步：</p>
+<ol>
+<li>Knowledge-Guided Change Simulation：用 VLM 模拟变化；</li>
+<li>Semantic Mask Synthesis：用 L2M 生成 <code>S_post</code>；</li>
+<li>Post-Change Image Synthesis：用 M2I 生成 <code>I_post</code>。</li>
+</ol>
+<p><img src="/../../img/%E7%A0%94%E7%A9%B6%E7%94%9F/%E8%AF%BB%E6%96%87%E7%8C%AE%E8%AE%B0%E5%BD%957/3.png" srcset="/img/loading.gif" lazyload alt="Fig 3. knowchange 架构图"></p>
+<p><strong>区块①：Knowledge-Guided Change Simulation（左上，VLM 推理）</strong></p>
+<p><strong>VLM 接收</strong></p>
+<ul>
+<li>前时相影像 <code>I_pre</code>；</li>
+<li>前时相语义掩码 <code>S_pre</code>；</li>
+<li>精心设计的提示词，包含：<ul>
+<li><strong>task description</strong>（任务描述）</li>
+<li><strong>desired change categories <code>&#123;c_i&#125;</code></strong>（期望的变化类别，即用户指定的 <code>𝒞</code>）</li>
+<li><code>S_pre</code> 中<strong>语义类别与颜色的映射</strong></li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>关于提示词</strong></p>
+<p>(a) Shape-preserving（形状保持转移）</p>
+<ul>
+<li><strong>提示词输入</strong>：$I_{pre}$、$S_{pre}$、类别-颜色映射、期望变化类别 $c$。</li>
+<li>VLM 的判断：VLM 基于其对真实世界土地利用动态的理解，识别出图像中哪些语义类别适合发生转移，并估计发生转移的范围。</li>
+<li><strong>VLM 的输出：</strong> 后时相类别 $c_i$、对应的前时相类别 $c_{pre}$、区域选取比例 $\alpha \in (0,1)$。</li>
+<li>区域如何落实（area-based selection）：在 $S_{pre}$ 中提取 $c_{pre}$ 的连通块，记为 $\mathcal{K}&#x3D;{k_j}$，$N_k$ 为连通块总数；按面积降序排序；取前 $n&#x3D;\lceil \alpha\cdot N_k \rceil$ 个的并集：<br>$$r_i &#x3D; \bigcup_{j&#x3D;1}^{n} k_j$$<br>得到变化区域及后时相类别 $(r_i, c_i)$。</li>
+<li>保留形状：这些区域沿用了 $S_{pre}$ 中已有的连通块形状，所以叫“形状保持”。</li>
+</ul>
+<p>(b) Shape-altering（形状改变转移）</p>
+<ul>
+<li><strong>提示词输入</strong>：$I_{pre}$、$S_{pre}$、类别-颜色映射、$c$，以及随机生成的候选矩形框 $\mathcal{B}&#x3D;{b_j}$。</li>
+<li>为什么需要它：形状保持只能重用已有连通块，无法生成全新的形状（如新建道路）；所以在形状保持之外，再用形状改变做补充。</li>
+<li>VLM 的判断：判断哪些候选框适合发生变化，并为它们分配后时相类别。</li>
+<li><strong>VLM 的输出</strong>：$(r_i, c_i)$，即选中的框和对应类别。</li>
+<li>区域如何落实：此时 $r_i$ 只是粗粒度的区域约束；像素级的精确形状随后由 L2M 实例化（见区块②）</li>
+</ul>
+<p>(c) Pseudo-change（伪变化模拟）</p>
+<ul>
+<li><strong>提示词输入</strong>：$I_{pre}$、$S_{pre}$、类别-颜色映射、图像中出现的类别（A.1 在这一项里没有列 $c$）。</li>
+<li>为什么需要它：不变区域常因光照、季节等因素产生外观差异，模型若没见过这类样本，容易把它们误判为变化。</li>
+<li>VLM 的判断：VLM 基于真实世界的理解，推理哪些类别倾向于出现外观变化。</li>
+<li><strong>VLM 的输出</strong>：可能发生伪变化的前时相类别 $c_{pre}$、扰动比例 $\beta \in (0,1)$。</li>
+<li>区域如何落实：与 (a) 相同的面积排序规则，取前 $n&#x3D;\lceil \beta\cdot N_k \rceil$ 个连通块：<br>$$r_{pse} &#x3D; \bigcup_{j&#x3D;1}^{n} k_j$$<br>得到 $(r_{pse}, c_{pre})$。类别不变，只改外观</li>
+</ul>
+</blockquote>
+<p>&ensp;&emsp;<strong>输出：</strong> 变化布局 $\mathcal{G}_{chg}$ </p>
+<ul>
+<li><p>两种转移模式是互补的，合并后得到最终的变化布局：$\mathcal{G}_{chg}&#x3D;{(r_i,c_i)}$（2.2: “Combining both transition modes yields the final change layout”）</p>
+<blockquote>
+<p>如何合并，不知道，论文没有说</p>
+</blockquote>
+</li>
+<li><p>伪变化是在真变化之外一并模拟的（”we simulate pseudo changes alongside actual changes”）。</p>
+</li>
+<li><p>$\mathcal{G}_{chg}$ 用于指导 $S_{post}$ 的生成</p>
+</li>
+<li><p>伪变化区域用于引导 M2I 生成伪变化监督</p>
+</li>
+</ul>
+<hr>
+<p><font color="red">后续区块所涉及的<code>c_i</code>为 VLM 生成后的 <code>c_i</code> </font></p>
+<p><strong>区块②：Semantic mask synthesis（L2M）——随上游联动</strong></p>
+<p><strong>输入</strong></p>
+<ul>
+<li>$S_{pre}$，其中变化区域被挖空（“takes $S_{pre}$ with changed regions masked out as input”）；</li>
+<li>文本条件两部分：<ul>
+<li>类别-颜色映射 → T5 encoder 编码；</li>
+<li>期望的后时相类别 → CLIP text encoder 编码。</li>
+</ul>
+</li>
+</ul>
+<p><strong>做法</strong></p>
+<p>分两部分：</p>
+<ul>
+<li>形状保持部分 → $m_{sp}$：不需要生成模型。把 $S_{pre}$ 中 $r_i$ 的标签替换成对应的后时相类别 $c_i$，直接得到。</li>
+<li>形状改变部分 → $m_{sa}$：VLM 只给出粗的区域约束，L2M 负责把变化的位置和类别实例化为像素级形状，生成 $m_{sa}$。</li>
+</ul>
+<p><strong>输出</strong></p>
+<ul>
+<li>$S_{post}$：把 $m_{sa}$ 中对应的区域替换为 $m_{sp}$ 得到（“$S_{post}$ is obtained by replacing the corresponding regions in $m_{sa}$ with $m_{sp}$”）</li>
+<li>变化掩码 $M$：由 $S_{pre}$ 与 $S_{post}$ 的语义差异计算得到</li>
+</ul>
+<hr>
+<p><strong>区块③：Post-change image synthesis（M2I）——逻辑不变，掩码来源变了</strong></p>
+<p><strong>输入</strong></p>
+<ul>
+<li>重绘掩码 $m$：两部分的并集<ul>
+<li>$M$：真变化掩码，由 $S_{pre}$ 和 $S_{post}$ 的语义差异得到；</li>
+<li>$M_{pse}$：伪变化掩码，由 VLM 推理出的 $r_{pse}$ 导出；</li>
+<li>$m &#x3D; M \cup M_{pse}$</li>
+</ul>
+</li>
+<li>影像输入：$I_{pre}$，其中 $m$ 指示的区域先被抹除，再送入 M2I；</li>
+<li>语义控制 $S_{post}$：由 CLIP text encoder 生成空间上密集的嵌入，再经一个 adapter 转为<strong>扩散模型</strong>可用的控制特征。</li>
+</ul>
+<p><strong>Adapter 的结构</strong></p>
+<ul>
+<li>$1\times1$ 卷积做通道投影；</li>
+<li>三个 stride 为 2 的卷积块；</li>
+<li>输出层卷积零初始化。</li>
+</ul>
+<p><strong>输出</strong></p>
+<ul>
+<li>$I_{post}$。两类区域的表现：<ul>
+<li>伪变化区域：前后语义类别不变，M2I 在保持类别的前提下重绘，引入细微的外观变化；</li>
+<li>真变化区域：涉及类别转移，外观要与后时相类别一致。</li>
+</ul>
+</li>
+</ul>
 
                 
               </div>
@@ -356,7 +673,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>读文献8-ChangeLISA</div>
+      <div>读文献8-ChangeLISA / KnowChange</div>
       <div>http://one-and-one-fourth.github.io/2026/12/07/研究生/读文献记录7/</div>
     </div>
     <div class="license-meta">
@@ -375,7 +692,7 @@
       
         <div class="license-meta-item license-meta-date">
           <div>更新于</div>
-          <div>2026年12月7日</div>
+          <div>2026年12月14日</div>
         </div>
       
       
